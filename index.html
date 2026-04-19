@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Air Draw | AI Spatial Interface</title>
+    
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MediaPipe AI Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Live Video Feed (Underneath) -->
+        <video id="input-video" autoplay playsinline></video>
+        
+        <!-- Canvas Layers -->
+        <div class="canvas-container">
+            <canvas id="draw-canvas"></canvas>
+            <canvas id="cursor-canvas"></canvas>
+        </div>
+
+        <!-- Spatial Overlay UI -->
+        <header class="header glassmorphism">
+            <h1>Neon <span>Air Draw</span></h1>
+            <p class="subtitle">AI Spatial Interface • Pinch index and thumb to draw</p>
+        </header>
+
+        <aside class="controls glassmorphism">
+            <div class="control-group">
+                <label>Neon Palettes</label>
+                <div class="color-picker">
+                    <button class="color-btn active" data-color="#ff00ff" style="--c: #ff00ff;"></button>
+                    <button class="color-btn" data-color="#00ffff" style="--c: #00ffff;"></button>
+                    <button class="color-btn" data-color="#39ff14" style="--c: #39ff14;"></button>
+                    <button class="color-btn" data-color="#ff4500" style="--c: #ff4500;"></button>
+                    <button class="color-btn" data-color="#fcdc00" style="--c: #fcdc00;"></button>
+                    <button class="color-btn" data-color="#ffffff" style="--c: #ffffff;"></button>
+                </div>
+            </div>
+            
+            <div class="spacer"></div>
+
+            <div class="control-group">
+                <label>Brush Thickness</label>
+                <div class="slider-container">
+                    <span class="icon">🖊️</span>
+                    <input type="range" id="brush-size" min="2" max="30" value="8">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Glow Intensity</label>
+                <div class="slider-container">
+                    <span class="icon">✨</span>
+                    <input type="range" id="glow-intensity" min="0" max="60" value="25">
+                </div>
+            </div>
+
+            <div class="spacer"></div>
+
+            <div class="control-group actions">
+                <button id="btn-clear" class="btn outline-glow">
+                    <span>Clear Space</span>
+                </button>
+                <button id="btn-save" class="btn primary-glow">
+                    <span>Capture Art</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Initializing Screen -->
+        <div id="loading" class="loading-overlay">
+            <div class="hologram-loader">
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+            </div>
+            <h2 class="glow-text">Initializing AI Model</h2>
+            <p>Please grant camera access to begin spatial mapping...</p>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
